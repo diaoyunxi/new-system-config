@@ -34,4 +34,7 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install pytest
       - name: Run tests
-        run: pytest || echo "No tests found"
+        # 不能用 echo 兜底失败：pytest 真实失败时也会被吞掉并照样绿灯。
+        # 仓库现在有 tests/ 下的回归测试，因此不会触发 pytest 的
+        # "no tests collected" 退出码 5。
+        run: python -m pytest -q
